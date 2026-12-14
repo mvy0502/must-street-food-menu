@@ -68,10 +68,8 @@ a { color: inherit; }
   background: var(--scene);
 }
 /* Adım yazıları açılıp kapanırken yumuşak geçiş */
-.step, .reveal, .outro, .scroll-hint { transition: opacity 0.35s ease, transform 0.35s ease; }
-.step.on, .reveal.on, .outro.on, .scroll-hint.on { opacity: 1; }
-.reveal { transform: translate(-50%, 16px); }
-.reveal.on { transform: translate(-50%, 0); }
+.step, .outro, .scroll-hint { transition: opacity 0.35s ease, transform 0.35s ease; }
+.step.on, .outro.on, .scroll-hint.on { opacity: 1; }
 .outro { transform: translate(-50%, 20px); }
 .outro.on { transform: translate(-50%, 0); pointer-events: auto; }
 .seq { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
@@ -138,7 +136,7 @@ a { color: inherit; }
 .step-no { font-size: 12px; font-weight: 800; letter-spacing: 0.22em; color: var(--cheddar); }
 .step-name { font-family: var(--display); font-size: clamp(26px, 7vw, 48px); line-height: 1.05; }
 
-.reveal, .outro {
+.outro {
   position: absolute;
   left: 50%;
   top: calc(var(--top) + 3vh);
@@ -148,10 +146,8 @@ a { color: inherit; }
   opacity: 0;
   pointer-events: none;
 }
-.reveal h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(48px, 13vw, 104px); line-height: 0.95; }
-.reveal p { margin: 8px 0 0; font-weight: 700; color: var(--cheddar); font-size: clamp(15px, 4vw, 20px); }
 .outro-eyebrow { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--cheddar); }
-.outro-title { margin: 6px 0 18px; font-family: var(--display); font-size: clamp(34px, 9vw, 64px); line-height: 1; }
+.outro-title { margin: 6px 0 18px; font-family: var(--display); font-size: clamp(34px, 9vw, 64px); line-height: 1; text-wrap: balance; }
 .btn {
   display: inline-flex;
   align-items: center;

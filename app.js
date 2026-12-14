@@ -7,31 +7,32 @@
   const ROOT = document.body.dataset.root || "";
 
   /* ======================================================================
-     Ana sayfa sahnesi: her parmak hareketi (kaydırma, tekerlek, ok tuşu) bir adım.
-     Adım 0 → 1: burger birleşir. Adım 1 → 2: burgerin etrafında dönülür.
-     Adım 2'den sonra sayfa normal kayar ve menüye inilir.
+     Ana sayfa sahnesi: tek parmak hareketi (kaydırma, tekerlek, ok tuşu) tüm
+     animasyonu baştan sona oynatır. Bittikten sonra sayfa normal kayar ve
+     menüye inilir; en üstte yukarı kaydırınca animasyon geri sarılır.
      ====================================================================== */
   const scene = $("scene");
   if (scene) {
-    const FRAMES = 157;   // frames/f_000.webp … f_156.webp
-    const ASSEMBLY = 96;  // ilk 96 kare birleşme, kalanlar dönüş
-    const STOPS = [0, ASSEMBLY - 1, FRAMES - 1];
-    const DURATION = [2600, 2200]; // ms: 0→1 birleşme, 1→2 dönüş
+    const FRAMES = 135;   // frames/f_000.webp … f_134.webp (iki Kling parçası, saniyede 18 kare)
+    const ASSEMBLY = FRAMES;
+    const STOPS = [0, FRAMES - 1];
+    const DURATION = [6000]; // ms: tek kaydırmada tüm birleşme
     const STEPS = [
       { from: 0, name: "Iceberg" },
-      { from: 12, name: "Domates" },
-      { from: 25, name: "Smash köfte" },
-      { from: 32, name: "Cheddar" },
-      { from: 50, name: "Karamelize soğan, turşu" },
-      { from: 76, name: "Brioche ekmek" }
+      { from: 22, name: "Domates" },
+      { from: 46, name: "Smash köfte" },
+      { from: 68, name: "Cheddar" },
+      { from: 92, name: "Karamelize soğan, turşu" },
+      { from: 116, name: "Brioche ekmek" }
     ];
-    const HINTS = ["Kaydırın, burgeriniz hazırlansın", "Bir kez daha kaydırın", ""];
+    const HINTS = ["Kaydırın, burgeriniz hazırlansın", ""];
     const src = (i) => `frames/f_${String(i).padStart(3, "0")}.webp`;
 
     const cv = $("seq"), ctx = cv.getContext("2d");
     const ghost = $("ghost"), heroCopy = $("heroCopy"), hint = $("hint"), hintText = $("hintText");
     const stepBox = $("step"), stepNo = $("stepNo"), stepName = $("stepName");
-    const reveal = $("reveal"), outro = $("outro");
+    const outro = $("outro");
+    const LAST = STOPS.length - 1;
 
     /* Kareler: önce birleşmenin başı ve sonu, sonra seyrekten sıka */
     const frames = new Array(FRAMES);
@@ -94,15 +95,15 @@
         stepNo.textContent = `${String(k + 1).padStart(2, "0")} / ${String(STEPS.length).padStart(2, "0")}`;
         stepName.textContent = STEPS[k].name;
       }
-      reveal.classList.toggle("on", Math.abs(cur - (ASSEMBLY - 1)) < 2);
-      outro.classList.toggle("on", cur > FRAMES - 4);
+      outro.classList.toggle("on", cur > FRAMES - 3);
       hint.classList.toggle("on", !playing && HINTS[step] !== "");
       if (!playing) hintText.textContent = HINTS[step];
     }
 
-    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    // Başta ve sonda yumuşak, ortada sabit hız: kareler eşit akar, ani hızlanma olmaz
+    const ease = (t) => 0.5 - Math.cos(Math.PI * t) / 2;
     function play(to) {
-      if (playing || to < 0 || to > 2 || to === step) return;
+      if (playing || to < 0 || to > LAST || to === step) return;
       const from = cur, target = STOPS[to];
       const dur = DURATION[Math.min(step, to)];
       const t0 = performance.now();
@@ -120,9 +121,9 @@
       })(t0);
     }
 
-    // Sahne yalnızca sayfa en üstteyken hareketi yakalar; son adımdan sonra sayfa serbest kayar
+    // Sahne yalnızca sayfa en üstteyken hareketi yakalar; animasyon bitince sayfa serbest kayar
     const atTop = () => scrollY <= 4;
-    const wants = (dir) => !reduce && (playing || (atTop() && (dir > 0 ? step < 2 : step > 0)));
+    const wants = (dir) => !reduce && (playing || (atTop() && (dir > 0 ? step < LAST : step > 0)));
 
     let lastWheel = 0;
     addEventListener("wheel", (e) => {
@@ -163,16 +164,16 @@
       topbar.classList.toggle("solid", scrollY > innerHeight * 0.5);
     }, { passive: true });
 
-    // Deneme için: konsolda __mustGo(1) sahneyi animasyonsuz o adıma getirir.
+    // Deneme için: konsolda __mustGo(1) sahneyi animasyonsuz sona getirir.
     window.__mustGo = (s) => { step = s; cur = STOPS[s]; playing = false; draw(true); overlays(); };
 
     addEventListener("resize", size);
     if (reduce) {
       document.documentElement.classList.add("reduce");
       order.length = 0;
-      order.push(ASSEMBLY - 1);
-      step = 1;
-      cur = ASSEMBLY - 1;
+      order.push(FRAMES - 1);
+      step = LAST;
+      cur = FRAMES - 1;
       size();
       overlays();
       loader();

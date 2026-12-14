@@ -15,7 +15,7 @@ window.MENU = [
     title: "Tavuk Burger",
     items: [
       { name: "MUST CHICKEN", desc: "Çıtır tavuk, salatalık turşusu, MUST sos, cheddar, coleslaw", price: 300, img: "img/must-chicken.webp" },
-      { name: "MUST SEOUL", desc: "Seoul soslu çıtır tavuk, acı sos, jalapeño turşusu, cheddar, iceberg", price: 300, spicy: true, thumb: "img/thumbs/must-seoul.webp" }
+      { name: "MUST SEOUL", desc: "Seoul soslu çıtır tavuk, acı sos, jalapeño turşusu, cheddar, iceberg", price: 300, spicy: true, img: "img/must-seoul.webp" }
     ]
   },
   {
