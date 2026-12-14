@@ -1,6 +1,6 @@
 :root {
   --bg: #0f0b08;
-  --scene: #050404;
+  --scene: #0b0c10;
   --card: #1c1510;
   --ink: #f7efe4;
   --muted: #bfb09e;
@@ -72,12 +72,26 @@ a { color: inherit; }
 .step.on, .outro.on, .scroll-hint.on { opacity: 1; }
 .outro { transform: translate(-50%, 20px); }
 .outro.on { transform: translate(-50%, 0); pointer-events: auto; }
-.seq { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
-/* Geniş ekranda dikey kare ortada durur, kenarları zemine yumuşakça karışır */
-.wide .seq {
-  -webkit-mask-image: linear-gradient(to right, transparent calc(50% - 28.2vh), #000 calc(50% - 21vh), #000 calc(50% + 21vh), transparent calc(50% + 28.2vh));
-  mask-image: linear-gradient(to right, transparent calc(50% - 28.2vh), #000 calc(50% - 21vh), #000 calc(50% + 21vh), transparent calc(50% + 28.2vh));
+/* Dikey video alta oturur; telefonda en fazla %12 taşar, geniş ekranda boyu sığar.
+   Kenarlar zemine yumuşakça karışır. */
+.vid {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(112vw, 56.25vh);
+  width: min(112vw, 56.25svh);
+  height: auto;
+  aspect-ratio: 720 / 1280;
+  object-fit: cover;
+  transform: translateX(-50%);
+  background: var(--scene);
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
 }
+.ghost, .hero-copy { transition: opacity 0.45s ease, transform 0.45s ease; }
+.ghost.away { opacity: 0; transform: translate(-50%, -50%) translateY(-40px) scale(0.92); }
+.hero-copy.away { opacity: 0; transform: translateY(-30px); }
 .shade {
   position: absolute;
   inset: 0;

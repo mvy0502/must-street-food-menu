@@ -7,123 +7,69 @@
   const ROOT = document.body.dataset.root || "";
 
   /* ======================================================================
-     Ana sayfa sahnesi: tek parmak hareketi (kaydırma, tekerlek, ok tuşu) tüm
-     animasyonu baştan sona oynatır. Bittikten sonra sayfa normal kayar ve
-     menüye inilir; en üstte yukarı kaydırınca animasyon geri sarılır.
+     Ana sayfa sahnesi: tek parmak hareketi (kaydırma, tekerlek, ok tuşu)
+     burger videosunu baştan sona oynatır. Video bitince sayfa normal kayar ve
+     menüye inilir; en üstte yukarı kaydırınca başa dönülür.
+     Video gerçek video olarak oynar (telefonun video çözücüsü), kare kare değil.
      ====================================================================== */
   const scene = $("scene");
   if (scene) {
-    const FRAMES = 135;   // frames/f_000.webp … f_134.webp (iki Kling parçası, saniyede 18 kare)
-    const ASSEMBLY = FRAMES;
-    const STOPS = [0, FRAMES - 1];
-    const DURATION = [6000]; // ms: tek kaydırmada tüm birleşme
+    // Malzeme adları: videoda düşmeye başladığı saniye
     const STEPS = [
-      { from: 0, name: "Iceberg" },
-      { from: 22, name: "Domates" },
-      { from: 46, name: "Smash köfte" },
-      { from: 68, name: "Cheddar" },
-      { from: 92, name: "Karamelize soğan, turşu" },
-      { from: 116, name: "Brioche ekmek" }
+      { at: 0, name: "Iceberg" },
+      { at: 0.85, name: "Domates" },
+      { at: 1.5, name: "Smash köfte" },
+      { at: 2.4, name: "Cheddar" },
+      { at: 3.3, name: "Karamelize soğan, turşu" },
+      { at: 4.7, name: "Brioche ekmek" }
     ];
-    const HINTS = ["Kaydırın, burgeriniz hazırlansın", ""];
-    const src = (i) => `frames/f_${String(i).padStart(3, "0")}.webp`;
-
-    const cv = $("seq"), ctx = cv.getContext("2d");
-    const ghost = $("ghost"), heroCopy = $("heroCopy"), hint = $("hint"), hintText = $("hintText");
+    const vid = $("vid");
+    const ghost = $("ghost"), heroCopy = $("heroCopy"), hint = $("hint");
     const stepBox = $("step"), stepNo = $("stepNo"), stepName = $("stepName");
-    const outro = $("outro");
-    const LAST = STOPS.length - 1;
+    const outro = $("outro"), topbar = $("topbar");
 
-    /* Kareler: önce birleşmenin başı ve sonu, sonra seyrekten sıka */
-    const frames = new Array(FRAMES);
-    const order = [];
-    const seen = new Set();
-    [0, ASSEMBLY - 1].concat(...[16, 8, 4, 2, 1].map((s) => Array.from({ length: Math.ceil(FRAMES / s) }, (_, k) => k * s)))
-      .forEach((i) => { if (i < FRAMES && !seen.has(i)) { seen.add(i); order.push(i); } });
-    const nearest = (i) => {
-      for (let d = 0; d < FRAMES; d++) {
-        if (frames[i - d]) return frames[i - d];
-        if (frames[i + d]) return frames[i + d];
-      }
-      return null;
-    };
-
-    let cw = 0, ch = 0, lastIm = null, cur = 0, step = 0, playing = false;
-    function draw(force) {
-      const im = nearest(Math.round(cur));
-      if (!im || (im === lastIm && !force)) return;
-      lastIm = im;
-      const iw = im.naturalWidth, ih = im.naturalHeight;
-      // Telefonda ekranı en fazla %12 taşacak kadar doldur, geniş ekranda boyu sığdır
-      const s = cw / ch > 0.75 ? ch / ih : Math.min(Math.max(cw / iw, ch / ih), (cw * 1.12) / iw);
-      const w = iw * s, h = ih * s;
-      ctx.clearRect(0, 0, cw, ch);
-      ctx.drawImage(im, (cw - w) / 2, ch - h, w, h);
-    }
-    function size() {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      const r = cv.getBoundingClientRect();
-      cw = cv.width = Math.round(r.width * dpr);
-      ch = cv.height = Math.round(r.height * dpr);
-      scene.classList.toggle("wide", r.width / r.height > 0.75);
-      draw(true);
-    }
-    async function loader() {
-      for (let i; (i = order.shift()) !== undefined;) {
-        const im = new Image();
-        im.src = src(i);
-        try { await im.decode(); frames[i] = im; } catch (e) { continue; }
-        if (Math.abs(i - Math.round(cur)) < 3 || !lastIm) draw(true);
-      }
-    }
-
-    /* Yazılar karenin ve adımın durumuna göre */
-    let lastLabel = -1;
+    let step = 0, playing = false, lastLabel = -1;
     function overlays() {
-      const heroOut = Math.min(1, cur / 6);
-      heroCopy.style.opacity = 1 - heroOut;
-      heroCopy.style.transform = `translateY(${-heroOut * 30}px)`;
-      ghost.style.opacity = 1 - heroOut;
-      ghost.style.transform = `translate(-50%,-50%) translateY(${-heroOut * 40}px) scale(${1 - heroOut * 0.08})`;
-
-      const inAssembly = playing && cur > 1 && cur < ASSEMBLY - 3;
-      stepBox.classList.toggle("on", inAssembly);
+      const away = playing || step === 1;
+      heroCopy.classList.toggle("away", away);
+      ghost.classList.toggle("away", away);
+      hint.classList.toggle("on", !playing && step === 0);
+      outro.classList.toggle("on", !playing && step === 1);
+      stepBox.classList.toggle("on", playing && vid.currentTime < vid.duration - 0.25);
       let k = 0;
-      for (let i = 0; i < STEPS.length; i++) if (cur >= STEPS[i].from) k = i;
+      for (let i = 0; i < STEPS.length; i++) if (vid.currentTime >= STEPS[i].at) k = i;
       if (k !== lastLabel) {
         lastLabel = k;
         stepNo.textContent = `${String(k + 1).padStart(2, "0")} / ${String(STEPS.length).padStart(2, "0")}`;
         stepName.textContent = STEPS[k].name;
       }
-      outro.classList.toggle("on", cur > FRAMES - 3);
-      hint.classList.toggle("on", !playing && HINTS[step] !== "");
-      if (!playing) hintText.textContent = HINTS[step];
     }
-
-    // Başta ve sonda yumuşak, ortada sabit hız: kareler eşit akar, ani hızlanma olmaz
-    const ease = (t) => 0.5 - Math.cos(Math.PI * t) / 2;
-    function play(to) {
-      if (playing || to < 0 || to > LAST || to === step) return;
-      const from = cur, target = STOPS[to];
-      const dur = DURATION[Math.min(step, to)];
-      const t0 = performance.now();
+    function finish() { playing = false; step = 1; overlays(); }
+    function forward() {
+      if (playing || step === 1) return;
       playing = true;
+      lastLabel = -1;
       overlays();
-      (function tick(now) {
-        const t = Math.min(1, (now - t0) / dur);
-        cur = from + (target - from) * ease(t);
-        draw(false);
-        overlays();
-        if (t < 1) return requestAnimationFrame(tick);
-        playing = false;
-        step = to;
-        overlays();
-      })(t0);
+      const p = vid.play();
+      if (p && p.catch) p.catch(() => { // oynatılamazsa doğrudan bitmiş burgeri göster
+        if (vid.duration) vid.currentTime = vid.duration;
+        finish();
+      });
     }
+    function back() {
+      if (playing || step === 0) return;
+      vid.pause();
+      vid.currentTime = 0;
+      step = 0;
+      overlays();
+    }
+    function go(dir) { if (dir > 0) forward(); else back(); }
+    vid.addEventListener("ended", finish);
+    vid.addEventListener("timeupdate", overlays);
 
-    // Sahne yalnızca sayfa en üstteyken hareketi yakalar; animasyon bitince sayfa serbest kayar
+    // Sahne yalnızca sayfa en üstteyken hareketi yakalar; video bitince sayfa serbest kayar
     const atTop = () => scrollY <= 4;
-    const wants = (dir) => !reduce && (playing || (atTop() && (dir > 0 ? step < LAST : step > 0)));
+    const wants = (dir) => !reduce && (playing || (atTop() && (dir > 0 ? step === 0 : step === 1)));
 
     let lastWheel = 0;
     addEventListener("wheel", (e) => {
@@ -134,7 +80,7 @@
       lastWheel = now;
       if (!wants(dir)) return;
       e.preventDefault();
-      if (fresh) play(step + dir);
+      if (fresh) go(dir);
     }, { passive: false });
 
     let ty = null, fired = false;
@@ -145,7 +91,7 @@
       const dir = Math.sign(dy);
       if (!dir || !wants(dir)) return;
       e.preventDefault();
-      if (!fired && Math.abs(dy) > 18) { fired = true; play(step + dir); }
+      if (!fired && Math.abs(dy) > 18) { fired = true; go(dir); }
     }, { passive: false });
     addEventListener("touchend", () => { ty = null; }, { passive: true });
 
@@ -155,33 +101,21 @@
       const dir = ["ArrowDown", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "PageUp"].includes(e.key) ? -1 : 0;
       if (!dir || !wants(dir)) return;
       e.preventDefault();
-      play(step + dir);
+      go(dir);
     });
-    hint.addEventListener("click", () => play(step + 1));
+    hint.addEventListener("click", forward);
 
-    const topbar = $("topbar");
     addEventListener("scroll", () => {
       topbar.classList.toggle("solid", scrollY > innerHeight * 0.5);
     }, { passive: true });
 
-    // Deneme için: konsolda __mustGo(1) sahneyi animasyonsuz sona getirir.
-    window.__mustGo = (s) => { step = s; cur = STOPS[s]; playing = false; draw(true); overlays(); };
-
-    addEventListener("resize", size);
     if (reduce) {
       document.documentElement.classList.add("reduce");
-      order.length = 0;
-      order.push(FRAMES - 1);
-      step = LAST;
-      cur = FRAMES - 1;
-      size();
-      overlays();
-      loader();
-    } else {
-      size();
-      overlays();
-      loader(); loader(); loader();
+      vid.poster = "video/end.jpg";
+      vid.preload = "none";
+      step = 1;
     }
+    overlays();
   }
 
   /* ======================================================================

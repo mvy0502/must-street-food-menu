@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="frames/f_000.webp">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="preload" as="image" href="video/poster.jpg?v=7">
+<link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 
@@ -36,7 +36,9 @@
 <main id="top">
   <section class="scene" id="scene" aria-label="MUST Burger katman katman hazırlanıyor">
     <div class="scene-sticky" id="sticky">
-      <canvas class="seq" id="seq" aria-hidden="true"></canvas>
+      <video class="vid" id="vid" muted playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="video/poster.jpg?v=7" aria-hidden="true">
+        <source src="video/burger.mp4?v=7" type="video/mp4">
+      </video>
       <div class="shade" aria-hidden="true"></div>
 
       <h1 class="ghost" id="ghost"><img src="img/logo.webp" alt="MUST Street Food. Good Food, Good Mood"></h1>
@@ -99,7 +101,7 @@
   </footer>
 </main>
 
-<script src="menu.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="menu.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
