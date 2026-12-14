@@ -23,6 +23,7 @@
       { at: 3.3, name: "Karamelize soğan, turşu" },
       { at: 4.7, name: "Brioche ekmek" }
     ];
+    const BUILT = 5.6; // burgerin tamamlandığı saniye; sonrası dönüş çekimi
     const vid = $("vid");
     const ghost = $("ghost"), heroCopy = $("heroCopy"), hint = $("hint");
     const stepBox = $("step"), stepNo = $("stepNo"), stepName = $("stepName");
@@ -35,7 +36,7 @@
       ghost.classList.toggle("away", away);
       hint.classList.toggle("on", !playing && step === 0);
       outro.classList.toggle("on", !playing && step === 1);
-      stepBox.classList.toggle("on", playing && vid.currentTime < vid.duration - 0.25);
+      stepBox.classList.toggle("on", playing && vid.currentTime < BUILT - 0.25);
       let k = 0;
       for (let i = 0; i < STEPS.length; i++) if (vid.currentTime >= STEPS[i].at) k = i;
       if (k !== lastLabel) {
@@ -65,7 +66,10 @@
     }
     function go(dir) { if (dir > 0) forward(); else back(); }
     vid.addEventListener("ended", finish);
-    vid.addEventListener("timeupdate", overlays);
+    // Burger tamamlanınca yazı çıkar ve sayfa serbest kalır; dönüş arkada sürer
+    vid.addEventListener("timeupdate", () => {
+      if (playing && vid.currentTime >= BUILT) finish(); else overlays();
+    });
 
     // Sahne yalnızca sayfa en üstteyken hareketi yakalar; video bitince sayfa serbest kayar
     const atTop = () => scrollY <= 4;
