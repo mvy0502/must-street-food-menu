@@ -52,9 +52,9 @@ window.MENU = [
       { name: "ICE TEA", price: 70, thumb: "img/thumbs/ice-tea.webp" },
       { name: "AYRAN", price: 70, thumb: "img/thumbs/ayran.webp" },
       { name: "MEYVE SUYU", price: 70, thumb: "img/thumbs/meyve-suyu.webp" },
-      { name: "MEYVELİ SODA", price: 70, thumb: "img/thumbs/meyveli-soda.webp" },
-      { name: "SADE SODA", price: 70, thumb: "img/thumbs/sade-soda.webp" },
-      { name: "SU", price: 70, thumb: "img/thumbs/su.webp" }
+      { name: "MEYVELİ SODA", price: 30, thumb: "img/thumbs/meyveli-soda.webp" },
+      { name: "SADE SODA", price: 25, thumb: "img/thumbs/sade-soda.webp" },
+      { name: "SU", price: 20, thumb: "img/thumbs/su.webp" }
     ]
   }
 ];
