@@ -7,9 +7,9 @@
   const ROOT = document.body.dataset.root || "";
 
   /* ======================================================================
-     Ana sayfa sahnesi: tek parmak hareketi (kaydırma, tekerlek, ok tuşu)
-     burger videosunu baştan sona oynatır. Video bitince sayfa normal kayar ve
-     menüye inilir; en üstte yukarı kaydırınca başa dönülür.
+     Ana sayfa sahnesi: sahneye dokunmak (bilgisayarda tekerlek ya da ok tuşu da)
+     burger videosunu baştan sona oynatır. Telefonda kaydırma yakalanmaz, sayfa
+     doğal kayar; bilgisayarda en üstte yukarı kaydırınca başa dönülür.
      Video gerçek video olarak oynar (telefonun video çözücüsü), kare kare değil.
      ====================================================================== */
   const scene = $("scene");
@@ -35,6 +35,7 @@
       heroCopy.classList.toggle("away", away);
       ghost.classList.toggle("away", away);
       hint.classList.toggle("on", !playing && step === 0);
+      scene.classList.toggle("tap", !reduce && !playing && step === 0);
       outro.classList.toggle("on", !playing && step === 1);
       stepBox.classList.toggle("on", playing && vid.currentTime < BUILT - 0.25);
       let k = 0;
@@ -87,18 +88,6 @@
       if (fresh) go(dir);
     }, { passive: false });
 
-    let ty = null, fired = false;
-    addEventListener("touchstart", (e) => { ty = e.touches[0].clientY; fired = false; }, { passive: true });
-    addEventListener("touchmove", (e) => {
-      if (ty === null) return;
-      const dy = ty - e.touches[0].clientY;
-      const dir = Math.sign(dy);
-      if (!dir || !wants(dir)) return;
-      e.preventDefault();
-      if (!fired && Math.abs(dy) > 18) { fired = true; go(dir); }
-    }, { passive: false });
-    addEventListener("touchend", () => { ty = null; }, { passive: true });
-
     addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName) || "";
       if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
@@ -107,7 +96,11 @@
       e.preventDefault();
       go(dir);
     });
-    hint.addEventListener("click", forward);
+    // Sahnenin herhangi bir yerine dokunmak burgeri hazırlar (yazıdaki bağlantılar hariç)
+    scene.addEventListener("click", (e) => {
+      if (e.target.closest("a")) return;
+      forward();
+    });
 
     addEventListener("scroll", () => {
       topbar.classList.toggle("solid", scrollY > innerHeight * 0.5);

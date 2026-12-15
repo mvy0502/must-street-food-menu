@@ -201,8 +201,11 @@ a { color: inherit; }
   pointer-events: none;
 }
 .scroll-hint.on { pointer-events: auto; }
-.scroll-hint svg { animation: nudge 1.6s ease-in-out infinite; color: var(--cheddar); }
-@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+.scroll-hint svg { animation: pulse 1.6s ease-in-out infinite; color: var(--cheddar); }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+/* Burger hazırlanmadan önce sahnenin tamamı dokunulabilir */
+.scene { -webkit-tap-highlight-color: transparent; }
+.scene.tap { cursor: pointer; }
 
 html.reduce .scroll-hint, html.reduce .step { display: none; }
 
