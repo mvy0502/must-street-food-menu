@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menü · MUST Street Food</title>
+<meta name="description" content="MUST Street Food menüsü: burgerler, tavuk burgerler, aperatifler, ekstralar ve içecekler.">
+<meta name="theme-color" content="#c8a274">
+<link rel="icon" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Bebas+Neue&family=Caveat:wght@600;700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M12 21.5s7-6.1 7-11.6a7 7 0 1 0-14 0c0 5.5 7 11.6 7 11.6z"/><circle cx="12" cy="9.8" r="2.6" fill="none" stroke="currentColor" stroke-width="2.2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" d="M21.5 16.6v3a2 2 0 0 1-2.2 2 19.6 19.6 0 0 1-8.6-3 19.3 19.3 0 0 1-6-6 19.6 19.6 0 0 1-3-8.6A2 2 0 0 1 3.7 1.8h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L7.6 9.7a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<header class="top wrap" id="top">
+  <a class="brand" href="#top" aria-label="MUST Street Food, sayfanın başı"><img src="../../img/logo-128.webp" width="128" height="128" alt="MUST Street Food"></a>
+  <p class="status" id="status" role="status"><span class="dot" aria-hidden="true"></span><span id="statusText">Çalışma saatleri</span></p>
+</header>
+
+<main>
+  <section class="intro wrap" aria-labelledby="pageTitle">
+    <div class="title-block">
+      <h1 class="title" id="pageTitle">Menü</h1>
+      <p class="scrawl">Good food,<br>good mood</p>
+    </div>
+
+    <aside class="paper-wrap campaign" aria-label="Aralık kampanyası">
+      <span class="tape tape-top" aria-hidden="true"></span>
+      <div class="receipt">
+        <p class="r-small">MUST Street Food</p>
+        <p class="r-head">Aralık kampanyası</p>
+        <p class="r-text">Aralık ayı boyunca içecek ve patates fiyatlarımıza dahildir.</p>
+        <span class="stamp stamp-sm" aria-hidden="true">Dahil</span>
+      </div>
+    </aside>
+  </section>
+
+  <nav class="cats" aria-label="Menü bölümleri">
+    <div class="cats-in" id="chips"></div>
+  </nav>
+
+  <div class="menu wrap" id="menuBody"></div>
+
+  <p class="allergen wrap"><span>Alerjen ve içerik bilgisi için lütfen ekibimize danışın.</span></p>
+</main>
+
+<footer class="foot wrap">
+  <div class="paper-wrap foot-paper rv">
+    <span class="tape tape-top" aria-hidden="true"></span>
+    <div class="receipt">
+      <img class="r-logo" src="../../img/logo-128.webp" width="128" height="128" alt="" loading="lazy" decoding="async">
+      <p class="r-small">MUST Street Food</p>
+      <p class="r-addr">Mücahitler Mah.,<br>52076 Nolu Sk. No:9/A,<br>27090 Şehitkamil / Gaziantep</p>
+      <hr class="r-cut">
+      <h2 class="thanks">Afiyet olsun</h2>
+      <ul class="actions">
+        <li><a href="https://maps.google.com/?cid=16068176717543086755" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span>Yol tarifi</span></a></li>
+        <li><a href="tel:+905313458027"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Ara</span></a></li>
+        <li><a href="https://www.instagram.com/muststreetfoodtr/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-insta"/></svg><span>Instagram</span></a></li>
+      </ul>
+      <hr class="r-cut">
+      <dl class="hours">
+        <div data-days="1 2 3 4 5 6"><dt>Pazartesi – Cumartesi</dt><dd class="lead" aria-hidden="true"></dd><dd>11:00 – 21:00</dd></div>
+        <div data-days="0"><dt>Pazar</dt><dd class="lead" aria-hidden="true"></dd><dd>Kapalı</dd></div>
+      </dl>
+      <p class="r-line"><span>Sipariş hattı</span><span class="lead" aria-hidden="true"></span><a href="tel:+905313458027">0531 345 80 27</a></p>
+      <hr class="r-cut">
+      <div class="barcode" aria-hidden="true"></div>
+      <p class="r-small copy">© MUST Street Food</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../../menu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

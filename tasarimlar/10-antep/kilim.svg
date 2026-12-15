@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="24" viewBox="0 0 40 24">
+<rect width="40" height="24" fill="#3f5a2c"/>
+<path fill="#b8662f" d="M0 0h40v2H0zM0 22h40v2H0z"/>
+<path fill="#a7c37a" d="M0 2h5l-2.5 3zM5 2h5l-2.5 3zM10 2h5l-2.5 3zM15 2h5l-2.5 3zM20 2h5l-2.5 3zM25 2h5l-2.5 3zM30 2h5l-2.5 3zM35 2h5l-2.5 3zM0 22h5l-2.5-3zM5 22h5l-2.5-3zM10 22h5l-2.5-3zM15 22h5l-2.5-3zM20 22h5l-2.5-3zM25 22h5l-2.5-3zM30 22h5l-2.5-3zM35 22h5l-2.5-3z"/>
+<path fill="#c9773b" d="M20 6l6 6-6 6-6-6z"/>
+<path fill="#f6efe2" d="M20 9l3 3-3 3-3-3z"/>
+<path fill="#3f5a2c" d="M20 11l1 1-1 1-1-1z"/>
+<path fill="none" stroke="#e7b07c" stroke-width="1.3" stroke-linecap="square" d="M13 12H8.5V9M27 12h4.5v3"/>
+<path fill="#f6efe2" d="M0 9l3 3-3 3zM40 9l-3 3 3 3z"/>
+</svg>

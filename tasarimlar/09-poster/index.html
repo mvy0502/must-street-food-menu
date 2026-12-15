@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MUST Street Food · Menü</title>
+<meta name="description" content="MUST Street Food menüsü: smash burgerler, tavuk burgerler, aperatifler ve içecekler. Şehitkamil, Gaziantep.">
+<meta name="theme-color" content="#e5261c">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- css2 API: Anton ve Archivo latin-ext alt kümesiyle gelir (İ ı Ş ş Ğ ğ) -->
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../../img/cut/must-burger.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#menuBody">Menüye geç</a>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="MUST Street Food, sayfanın başına dön">
+    <img src="../../img/logo-128.webp" alt="" width="58" height="58">
+  </a>
+  <a class="status" id="status" href="#saatler"><span class="dot" aria-hidden="true"></span><span id="statusText">Çalışma saatleri</span></a>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="menuTitle">
+    <div class="hero-in">
+      <p class="kicker">MUST Street Food · Şehitkamil</p>
+      <div class="hero-stage">
+        <h1 class="mega stk" id="menuTitle">Menü</h1>
+        <img class="hero-burger" src="../../img/cut/must-burger.webp" alt="" width="683" height="617" fetchpriority="high" decoding="async">
+        <p class="tape">Good food, good mood</p>
+      </div>
+      <aside class="campaign" aria-label="Aralık kampanyası">
+        <span class="camp-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        </span>
+        <p class="camp-label">Aralık kampanyası</p>
+        <p class="camp-text">Aralık ayı boyunca içecek ve patates fiyatlarımıza dahildir.</p>
+      </aside>
+    </div>
+  </section>
+
+  <div class="mq-wrap" aria-hidden="true">
+    <div class="marquee"><div class="mq-track" id="mq"></div></div>
+  </div>
+
+  <nav class="nav" id="nav" aria-label="Menü bölümleri"><div class="nav-in" id="chips"></div></nav>
+
+  <div id="menuBody"></div>
+
+  <div class="allergen-wrap">
+    <p class="allergen">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+      <span>Alerjen ve içerik bilgisi için lütfen ekibimize danışın.</span>
+    </p>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p class="bye stk">Afiyet olsun</p>
+    <p class="tape tape-foot">Good food, good mood</p>
+    <nav class="acts" aria-label="İletişim">
+      <a class="act" href="https://maps.google.com/?cid=16068176717543086755" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Yol tarifi
+      </a>
+      <a class="act" href="tel:+905313458027">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Ara
+      </a>
+      <a class="act" href="https://www.instagram.com/muststreetfoodtr/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        Instagram
+      </a>
+    </nav>
+    <div class="foot-grid">
+      <section class="fcard" id="saatler" aria-labelledby="saatlerT">
+        <h2 id="saatlerT">Çalışma saatleri</h2>
+        <dl class="hours">
+          <div data-days="1 2 3 4 5 6"><dt>Pazartesi – Cumartesi</dt><dd>11:00 – 21:00</dd></div>
+          <div data-days="0"><dt>Pazar</dt><dd>Kapalı</dd></div>
+        </dl>
+      </section>
+      <section class="fcard" aria-labelledby="hatT">
+        <h2 id="hatT">Sipariş hattı</h2>
+        <p><a class="phone" href="tel:+905313458027">0531 345 80 27</a></p>
+      </section>
+      <section class="fcard" aria-labelledby="adresT">
+        <h2 id="adresT">Adres</h2>
+        <p><a href="https://maps.google.com/?cid=16068176717543086755" target="_blank" rel="noopener">Mücahitler Mah., 52076 Nolu Sk. No:9/A, 27090 Şehitkamil / Gaziantep</a></p>
+      </section>
+    </div>
+    <div class="foot-base">
+      <img src="../../img/logo-128.webp" alt="" width="60" height="60" loading="lazy">
+      <span>© MUST Street Food</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../menu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
