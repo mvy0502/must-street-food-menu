@@ -69,9 +69,9 @@
   $$("[data-go]").forEach((a) => a.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
-    gsap.fromTo(curtain, { yPercent: 100 }, { yPercent: 0, duration: 0.55, ease: "power3.inOut", onComplete: () => { location.href = a.href; } });
+    gsap.fromTo(curtain, { y: 0, yPercent: 100 }, { y: 0, yPercent: 0, duration: 0.55, ease: "power3.inOut", onComplete: () => { location.href = a.href; } });
   }));
-  addEventListener("pageshow", () => gsap.set(curtain, { yPercent: 100 })); // geri tuşuyla dönünce perde kalkık olsun
+  addEventListener("pageshow", () => gsap.set(curtain, { y: 0, yPercent: 100 })); // geri tuşuyla dönünce perde kalkık olsun
 
   /* ---------- Açılış: burger katman katman kurulur ---------- */
   const layers = [".lb-bottom", ".lb-lettuce", ".lb-tomato", ".lb-patty", ".lb-cheese", ".lb-top"].map((s) => $(s));

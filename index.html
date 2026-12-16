@@ -4,10 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MUST Street Food · Menü</title>
-<meta name="claude:search" content="MUST Street Food için telefondan açılan QR menü sayfası. Dokununca bir burger katman katman hazırlanıyor, ardından burgerler, tavuk burgerler, aperatifler, ekstralar ve içecekler fiyatlarıyla listeleniyor. Koyu zemin, altın vurgular ve ürün fotoğrafları var; restoran menüsü, dijital menü.">
-
 <meta name="description" content="MUST Street Food menüsü: smash burgerler, tavuk burgerler, aperatifler ve içecekler. Şehitkamil, Gaziantep.">
-<meta name="theme-color" content="#0f0b08">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://muststreetfood.com/">
 <meta property="og:title" content="MUST Street Food · Menü">
@@ -16,92 +13,130 @@
 <meta property="og:locale" content="tr_TR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://muststreetfood.com/">
+<meta name="theme-color" content="#f6eadb">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="video/poster.jpg?v=10">
-<link rel="stylesheet" href="styles.css?v=10">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/cut/must-burger.webp">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.30/dist/lenis.css">
+<link rel="stylesheet" href="site/style.css?v=1">
 </head>
-<body>
+<body class="is-loading">
 
-<header class="topbar" id="topbar">
-  <a class="brand" href="#top" aria-label="MUST Street Food, sayfanın başına dön">
-    <img src="img/logo.webp" alt="" width="46" height="46">
-  </a>
-  <a class="topbar-cta" href="#menu">Menü</a>
+<!-- Açılış: çizim burger katman katman kurulur -->
+<div class="loader" id="loader" aria-hidden="true">
+  <svg class="lb" viewBox="0 0 220 200" width="220" height="200">
+    <g class="lb-top"><path d="M30 92 Q110 6 190 92 Z" fill="#e9a23b" stroke="#1a1208" stroke-width="5" stroke-linejoin="round"/><circle cx="80" cy="62" r="3.5" fill="#fff3d6"/><circle cx="112" cy="48" r="3.5" fill="#fff3d6"/><circle cx="142" cy="64" r="3.5" fill="#fff3d6"/><circle cx="104" cy="74" r="3.5" fill="#fff3d6"/></g>
+    <g class="lb-cheese"><path d="M34 100 H186 L172 116 L156 104 L138 120 L118 104 L98 122 L78 104 L60 118 L46 104 Z" fill="#f6c335" stroke="#1a1208" stroke-width="5" stroke-linejoin="round"/></g>
+    <g class="lb-patty"><rect x="28" y="104" width="164" height="22" rx="11" fill="#6b3a22" stroke="#1a1208" stroke-width="5"/></g>
+    <g class="lb-tomato"><rect x="38" y="124" width="144" height="12" rx="6" fill="#d93a2b" stroke="#1a1208" stroke-width="5"/></g>
+    <g class="lb-lettuce"><path d="M30 138 q12 -10 24 0 q12 -10 24 0 q12 -10 24 0 q12 -10 24 0 q12 -10 24 0 q12 -10 24 0 q12 -10 16 0 v6 H30 Z" fill="#8cc63f" stroke="#1a1208" stroke-width="5" stroke-linejoin="round"/></g>
+    <g class="lb-bottom"><path d="M32 146 H188 Q186 178 160 180 H60 Q34 178 32 146 Z" fill="#e9a23b" stroke="#1a1208" stroke-width="5" stroke-linejoin="round"/></g>
+  </svg>
+  <p class="loader-text" id="loaderText">Ekmekler kızarıyor…</p>
+  <div class="loader-bar"><span id="loaderBar"></span></div>
+</div>
+
+<!-- Sayfa geçişi perdesi -->
+<div class="curtain" id="curtain" aria-hidden="true"><img src="img/logo-128.webp" alt="" width="96" height="96"></div>
+
+<header class="bar">
+  <a class="bar-logo" href="#top" aria-label="MUST Street Food, başa dön"><img src="img/logo-128.webp" alt="" width="48" height="48"></a>
+  <span class="bar-status" id="status"></span>
+  <a class="bar-cta" href="menu/" data-go>Menü</a>
 </header>
 
 <main id="top">
-  <section class="scene" id="scene" aria-label="MUST Burger katman katman hazırlanıyor">
-    <div class="scene-sticky" id="sticky">
-      <video class="vid" id="vid" muted playsinline webkit-playsinline disablepictureinpicture preload="auto" poster="video/poster.jpg?v=10" aria-hidden="true">
-        <source src="video/burger.mp4?v=10" type="video/mp4">
-      </video>
-      <div class="shade" aria-hidden="true"></div>
+  <!-- 1. Dev yazının üstüne binen burger -->
+  <section class="hero" id="hero" data-title="Izgarada">
+    <h1 class="hero-type" aria-label="MUST Smash Burger">
+      <span class="ht ht-1" aria-hidden="true">SMASH</span>
+      <span class="ht ht-2" aria-hidden="true">BURGER</span>
+    </h1>
+    <img class="hero-burger" id="heroBurger" src="img/cut/must-burger.webp" alt="MUST Burger" width="683" height="617" fetchpriority="high">
+    <span class="sticker st-a" data-wobble>İmza<br>burger</span>
+    <span class="sticker st-b" data-wobble>Good<br>mood</span>
+    <div class="hero-sides">
+      <p><b class="side-name">MUST BURGER · 400 TL</b>Dana eti, MUST sos, cheddar, salatalık turşusu, karamelize soğan, domates ve iceberg.</p>
+      <p>İster Smash 2 × 60 g, ister Klasik 120 g. İkisinin fiyatı aynı.</p>
+    </div>
+  </section>
 
-      <h1 class="ghost" id="ghost"><img src="img/logo.webp" alt="MUST Street Food. Good Food, Good Mood"></h1>
+  <!-- 2. Harf harf beliren dev yazı -->
+  <section class="kinetic" data-title="Cheddar eriyor">
+    <img class="mascot m-burger" src="site/img/maskot-burger.webp" alt="" width="260" height="241" loading="lazy" data-float>
+    <h2 class="k-title"><span class="split">SIRADAKİ</span> <span class="split">BURGER</span> <span class="split k-gold">SİZİN OLSUN</span></h2>
+    <p class="k-text">Smash burgerler, tavuk burgerler, aperatifler. Hepsi Şehitkamil'de, tek menüde.</p>
+    <a class="blob-btn" href="menu/" data-go>Menüye göz atın</a>
+  </section>
 
-      <div class="hero-copy" id="heroCopy">
-        <p class="eyebrow">Şehitkamil · Gaziantep</p>
-        <p class="sub">Smash burger · tavuk burger · aperatif</p>
+  <!-- 3. Eğik fotoğraf kartları -->
+  <section class="cards" aria-label="Burgerlerimiz" data-title="Burgerler">
+    <article class="tcard" style="--r:-7deg"><img src="img/must-burger.webp" alt="MUST Burger" width="1200" height="896" loading="lazy"><p><b>MUST BURGER</b><span>400 TL</span></p></article>
+    <article class="tcard" style="--r:4deg"><img src="img/truffle-burger.webp" alt="Truffle Burger" width="1200" height="896" loading="lazy"><p><b>TRUFFLE BURGER</b><span>440 TL</span></p></article>
+    <article class="tcard" style="--r:-3deg"><img src="img/chilli-burger.webp" alt="Chilli Burger" width="1200" height="896" loading="lazy"><p><b>CHILLI BURGER</b><span>400 TL</span></p></article>
+  </section>
+
+  <!-- 4. Dalgalı geçiş ve kırmızı bölüm -->
+  <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="wave-path" d="M0,70 C240,10 480,130 720,70 C960,10 1200,130 1440,70 L1440,120 L0,120 Z" fill="#d93a2b"/></svg></div>
+  <section class="red" data-title="Tavuk da var">
+    <img class="mascot m-fries" src="site/img/maskot-patates.webp" alt="" width="240" height="264" loading="lazy" data-float>
+    <img class="mascot m-drink" src="site/img/maskot-icecek.webp" alt="" width="240" height="254" loading="lazy" data-float>
+    <h2 class="red-title"><span class="split">GOOD FOOD</span> <span class="split">GOOD MOOD</span></h2>
+    <div class="chicken">
+      <img class="chicken-img" src="img/cut/must-seoul.webp" alt="MUST Seoul" width="752" height="587" loading="lazy">
+      <div class="chicken-text">
+        <p class="chicken-name">MUST SEOUL <span class="hot">Acı</span></p>
+        <p>Seoul soslu çıtır tavuk, acı sos, jalapeño turşusu, cheddar, iceberg.</p>
+        <p class="chicken-price">300 TL</p>
       </div>
-
-      <div class="step" id="step" aria-hidden="true">
-        <span class="step-no" id="stepNo"></span>
-        <span class="step-name" id="stepName"></span>
-      </div>
-
-      <div class="outro" id="outro">
-        <p class="outro-eyebrow">MUST BURGER · 2 × 60 g smash · 400 TL</p>
-        <p class="outro-title">Sıradaki burger sizin olsun</p>
-        <a class="btn" href="#menu">Menüye göz atın</a>
-      </div>
-
-      <button class="scroll-hint" id="hint" type="button">
-        <span id="hintText">Tıklayın, burgeriniz hazırlansın</span>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor"/></svg>
+    </div>
+    <div class="video-card">
+      <video id="vid" muted playsinline preload="none" poster="video/poster.jpg"><source src="video/burger.mp4" type="video/mp4"></video>
+      <button class="video-play" id="play" type="button">
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+        Tıklayın, burgeriniz hazırlansın
       </button>
     </div>
   </section>
+  <div class="wave wave-down" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="wave-path" d="M0,50 C240,110 480,-10 720,50 C960,110 1200,-10 1440,50 L1440,0 L0,0 Z" fill="#d93a2b"/></svg></div>
 
-  <section class="menu" id="menu" aria-labelledby="menuTitle">
-    <div class="menu-head">
-      <p class="eyebrow">MUST Street Food</p>
-      <h2 id="menuTitle">Menü</h2>
-      <div class="promo">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
-        <p><strong>Aralık kampanyası.</strong> Aralık ayı boyunca içecek ve patates fiyatlarımıza dahildir.</p>
-      </div>
-    </div>
+  <!-- 5. Kaydırma hızına tepki veren şerit -->
+  <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"><span>SMASH BURGER</span><span>TAVUK BURGER</span><span>APERATİF</span><span>GOOD FOOD</span><span>GOOD MOOD</span><span>SMASH BURGER</span><span>TAVUK BURGER</span><span>APERATİF</span><span>GOOD FOOD</span><span>GOOD MOOD</span></div></div>
 
-    <nav class="chips" id="chips" aria-label="Menü bölümleri"></nav>
-    <div id="menuBody"></div>
+  <section class="cta" data-title="Menü hazır">
+    <img class="mascot m-chicken" src="site/img/maskot-tavuk.webp" alt="" width="250" height="252" loading="lazy" data-float>
+    <h2 class="cta-title"><span class="split">MENÜNÜN</span> <span class="split">TAMAMI</span></h2>
+    <p>Burgerler, tavuk burgerler, aperatifler, ekstralar ve içecekler. Fiyatlarıyla.</p>
+    <a class="blob-btn" href="menu/" data-go>Menüyü açın</a>
+    <p class="ticket"><b>Aralık kampanyası.</b> Aralık ayı boyunca içecek ve patates fiyatlarımıza dahildir.</p>
   </section>
-
-  <footer class="info">
-    <img class="info-logo" src="img/logo.webp" alt="MUST Street Food" width="120" height="120" loading="lazy">
-    <p class="info-bye">Afiyet olsun</p>
-    <ul class="info-list">
-      <li>
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-        <a href="https://maps.google.com/?cid=16068176717543086755" target="_blank" rel="noopener">Mücahitler Mah., 52076 Nolu Sk. No:9/A, 27090 Şehitkamil / Gaziantep</a>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <a href="tel:+905313458027">Sipariş: 0531 345 80 27</a>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-        <a href="https://www.instagram.com/muststreetfoodtr/" target="_blank" rel="noopener">@muststreetfoodtr</a>
-      </li>
-    </ul>
-    <p class="info-copy">© MUST Street Food</p>
-  </footer>
 </main>
 
-<script src="menu.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<footer class="foot" data-title="Afiyet olsun">
+  <div class="wave wave-foot" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path class="wave-path" d="M0,70 C240,10 480,130 720,70 C960,10 1200,130 1440,70 L1440,120 L0,120 Z" fill="#1a1208"/></svg></div>
+  <div class="foot-in">
+    <p class="foot-bye" aria-label="Afiyet olsun"><span class="split" aria-hidden="true">AFİYET</span> <span class="split" aria-hidden="true">OLSUN</span></p>
+    <nav class="foot-act" aria-label="İletişim">
+      <a href="https://maps.google.com/?cid=16068176717543086755" target="_blank" rel="noopener">Yol tarifi</a>
+      <a href="tel:+905313458027">Ara</a>
+      <a href="https://www.instagram.com/muststreetfoodtr/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+    <div class="foot-info">
+      <p><b>Çalışma saatleri</b>Pazartesi – Cumartesi 11:00 – 21:00<br>Pazar kapalı</p>
+      <p><b>Sipariş hattı</b><a href="tel:+905313458027">0531 345 80 27</a></p>
+      <p><b>Adres</b>Mücahitler Mah., 52076 Nolu Sk. No:9/A, 27090 Şehitkamil / Gaziantep</p>
+    </div>
+    <p class="foot-copy">© MUST Street Food</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.30/dist/lenis.min.js"></script>
+<script src="site/motion.js?v=2"></script>
 </body>
 </html>

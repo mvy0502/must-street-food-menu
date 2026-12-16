@@ -107,13 +107,13 @@
   gsap.ticker.lagSmoothing(0);
 
   // Perde kalkar; tanıtıma dönerken iner
-  gsap.to(curtain, { yPercent: -100, duration: 0.7, ease: "power3.inOut", delay: 0.1 });
+  gsap.fromTo(curtain, { y: 0, yPercent: 0 }, { y: 0, yPercent: -100, duration: 0.7, ease: "power3.inOut", delay: 0.1 });
   $$("[data-go]").forEach((a) => a.addEventListener("click", (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
-    gsap.fromTo(curtain, { yPercent: 100 }, { yPercent: 0, duration: 0.55, ease: "power3.inOut", onComplete: () => { location.href = a.href; } });
+    gsap.fromTo(curtain, { y: 0, yPercent: 100 }, { y: 0, yPercent: 0, duration: 0.55, ease: "power3.inOut", onComplete: () => { location.href = a.href; } });
   }));
-  addEventListener("pageshow", (e) => { if (e.persisted) gsap.set(curtain, { yPercent: -100 }); });
+  addEventListener("pageshow", (e) => { if (e.persisted) gsap.set(curtain, { y: 0, yPercent: -100 }); });
 
   // Başlık "MENÜ" harf harf; bölüm başlıkları ekrana gelince
   document.fonts.ready.then(() => {
