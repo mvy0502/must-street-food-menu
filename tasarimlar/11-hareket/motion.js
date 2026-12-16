@@ -35,6 +35,11 @@
     document.title = document.hidden ? "Burgeriniz bekliyor… | MUST" : current;
   });
 
+  /* ---------- Üst çubuk kaydırınca zemin alır ---------- */
+  const topBar = $(".bar");
+  const solid = () => topBar.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", solid, { passive: true }); solid();
+
   /* ---------- Video: dokununca oynar ---------- */
   const vid = $("#vid"), play = $("#play");
   if (vid && play) {
@@ -104,8 +109,7 @@
     .to(".ht-1", { xPercent: -22, ease: "none" }, 0)
     .to(".ht-2", { xPercent: 22, ease: "none" }, 0)
     .to(".st-a", { rotate: -50, y: -70, ease: "none" }, 0)
-    .to(".st-b", { rotate: 60, y: 90, ease: "none" }, 0)
-    .to(".hero-badge", { rotate: 8, ease: "none" }, 0);
+    .to(".st-b", { rotate: 60, y: 90, ease: "none" }, 0);
 
   /* ---------- Dev yazılar harf harf belirir ---------- */
   document.fonts.ready.then(() => {

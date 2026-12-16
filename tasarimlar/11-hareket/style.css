@@ -73,6 +73,8 @@ html.no-motion .loader { display: none; }
   gap: 10px;
   padding: calc(env(safe-area-inset-top, 0px) + 10px) 14px 10px;
 }
+.bar { transition: background-color 0.25s ease, border-color 0.25s ease; border-bottom: 2px solid transparent; }
+.bar.solid { background: rgba(246, 234, 219, 0.94); border-bottom-color: var(--ink); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .bar-logo { margin-right: auto; border-radius: 50%; }
 .bar-logo img { width: 48px; height: 48px; border-radius: 50%; box-shadow: 0 0 0 3px var(--white), 0 6px 16px rgba(26, 18, 8, 0.25); }
 .bar-status {
@@ -152,20 +154,7 @@ html.no-motion .loader { display: none; }
 .st-b { right: 6%; top: calc(var(--bar) + 290px); background: var(--red); color: var(--white); transform: rotate(10deg); }
 .hero-sides { position: relative; z-index: 3; display: grid; gap: 14px; max-width: 980px; margin: clamp(196px, 56vw, 260px) auto 0; font: 600 17px/1.4 var(--body); }
 .hero-sides p { margin: 0; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 18px; background: var(--white); box-shadow: 0 5px 0 var(--ink); }
-.hero-badge { position: relative; z-index: 3; display: inline-grid; place-items: center; margin-top: 26px; }
-.hero-badge img { width: 170px; height: 170px; border-radius: 50%; box-shadow: 0 0 0 6px var(--white), 0 16px 30px rgba(26, 18, 8, 0.3); }
-.badge-ribbon {
-  margin-top: -18px;
-  padding: 6px 18px;
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-  background: var(--red);
-  color: var(--white);
-  font-family: var(--display);
-  font-size: 22px;
-  letter-spacing: 0.04em;
-  transform: rotate(-4deg);
-}
+.side-name { display: block; margin-bottom: 4px; font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: 0.03em; color: var(--red); }
 
 /* ---------- Kinetik yazı ---------- */
 .kinetic, .cta { position: relative; padding: 150px 16px 80px; text-align: center; }

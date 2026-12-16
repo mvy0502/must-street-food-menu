@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://muststreetfood.com/tasarimlar/">
 <meta property="og:title" content="MUST Street Food · Tasarım seçenekleri">
-<meta property="og:description" content="Menü sitesi için 11 tasarım seçeneği. Hepsine bakın, beğendiğinizi seçin.">
+<meta property="og:description" content="Menü sitesi için son üç tasarım seçeneği: 02, 09 ve 11. Bakın, beğendiğinizi seçin.">
 <meta property="og:image" content="https://muststreetfood.com/tasarimlar/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -39,6 +39,12 @@
   .btn:hover { border-color: var(--gold); }
   .btn.gold { border-color: var(--gold); background: var(--gold); color: #1a1208; font-weight: 800; }
   .btn[aria-pressed="false"] { opacity: 0.75; }
+  .sec { max-width: 1500px; margin: 10px auto 0; padding: 0 18px; font-size: 22px; }
+  .rest { max-width: 1500px; margin: 10px auto 0; }
+  .rest > summary { display: inline-flex; align-items: center; min-height: 48px; margin: 0 18px; padding: 0 20px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); font-weight: 700; cursor: pointer; list-style: none; }
+  .rest > summary::-webkit-details-marker { display: none; }
+  .rest > summary::after { content: "+"; margin-left: 10px; color: var(--gold); font-weight: 800; }
+  .rest[open] > summary::after { content: "−"; }
   .grid { max-width: 1500px; margin: 0 auto; padding: 18px; display: grid; gap: 34px 26px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
   .opt { display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 16px; }
   .meta { display: flex; align-items: baseline; gap: 10px; }
@@ -59,7 +65,7 @@
 <body>
 <header>
   <div class="brand"><img src="../img/logo-128.webp" alt="" width="52" height="52"><h1>MUST Street Food · Tasarım seçenekleri</h1></div>
-  <p class="lead">Menü sitesi için 11 farklı tasarım hazırlandı. Her kutu, sitenin telefondaki görünümüdür ve kendi kendine kayarak animasyonlarını gösterir.</p>
+  <p class="lead">Menü sitesi için 11 farklı tasarım hazırlandı; şu an son üç seçenek değerlendiriliyor: <b>02, 09 ve 11</b>. Her kutu, sitenin telefondaki görünümüdür ve kendi kendine kayarak animasyonlarını gösterir.</p>
   <ul class="how">
     <li><b>İçinde gezin:</b> kutunun içinde parmakla gezinebilirsiniz.</li>
     <li><b>Tam ekran aç:</b> tasarımı tek başına açar.</li>
@@ -71,7 +77,14 @@
   </div>
 </header>
 
-<main class="grid" id="grid"></main>
+<main>
+  <h2 class="sec">Son üç seçenek</h2>
+  <div class="grid" id="grid"></div>
+  <details class="rest" id="rest">
+    <summary>Diğer 8 seçeneği göster</summary>
+    <div class="grid" id="restGrid"></div>
+  </details>
+</main>
 <footer>Seçenekler deneme amaçlıdır; fiyatlar ve menü güncel menüden alınmıştır.</footer>
 <div class="done" id="done" role="status" aria-live="polite"></div>
 
@@ -89,27 +102,33 @@
     ["08", "Bordo Kulüp", "08-bordo/", "Sıcak kum rengi ve bordo; basılı brasserie kartı gibi yazı ağırlıklı menü, oval fotoğraflar, tenteli alt bilgi."],
     ["09", "Kırmızı Poster", "09-poster/", "Kırmızı ve krem bloklar, dev etiket yazılar; karttan taşan burgerler, sallanan çıkartmalar, dalgalı geçişler."],
     ["10", "Antep Fıstığı", "10-antep/", "Fıstık yeşili, bakır ve krem; kilim şeritleri, dövme bakır sinilerin üstüne düşen burgerler, Marcellus başlıklar."],
-    ["11", "Hareketli Tanıtım", "11-hareket/", "Açılışta burger katman katman kurulur; yazının üstüne binen burger, harf harf dev yazılar, maskotlar, eğik kartlar, dalgalı geçişler; “Menü” perdeyle menüye geçer."]
+    ["11", "Hareketli Tanıtım", "11-hareket/", "Açılışta burger katman katman kurulur; yazının üstüne binen burger, harf harf dev yazılar, maskotlar, eğik kartlar, dalgalı geçişler. “Menü” perdeyle aynı tarzdaki menü sayfasına geçer."]
   ];
-  const grid = document.getElementById("grid");
-  grid.innerHTML = OPTIONS.map(([no, name, href, desc]) => `
+  const FINAL = ["02", "09", "11"];
+  const V = "?v=3"; // önbellek yenileme
+  const card = ([no, name, href, desc]) => `
     <article class="opt" id="s${no}">
       <div class="meta"><span class="no">${no}</span><h2>${name}</h2></div>
       <p>${desc}</p>
       <div class="phone passive">
-        <iframe src="${href}" title="Seçenek ${no}: ${name}" loading="lazy" tabindex="-1"></iframe>
+        <iframe src="${href}${V}" title="Seçenek ${no}: ${name}" loading="lazy" tabindex="-1"></iframe>
         <button class="btn live" type="button">İçinde gezin</button>
       </div>
       <div class="row">
         <button class="btn gold pick" type="button" data-no="${no}" data-name="${name}">Bunu seçiyorum</button>
-        <a class="btn" href="${href}" target="_blank" rel="noopener">Tam ekran aç</a>
+        <a class="btn" href="${href}${V}" target="_blank" rel="noopener">Tam ekran aç</a>
+        ${no === "11" ? `<a class="btn" href="${href}menu.html${V}" target="_blank" rel="noopener">Menüsünü aç</a>` : ""}
       </div>
-    </article>`).join("");
+    </article>`;
+  const grid = document.getElementById("grid");
+  grid.innerHTML = FINAL.map((n) => card(OPTIONS.find((o) => o[0] === n))).join("");
+  document.getElementById("restGrid").innerHTML = OPTIONS.filter((o) => !FINAL.includes(o[0])).map(card).join("");
 
   // 390 px genişlikte çizilen sayfa kutuya sığacak kadar küçültülür
   const phones = Array.from(document.querySelectorAll(".phone"));
   const fit = () => phones.forEach((p) => { p.querySelector("iframe").style.transform = `scale(${p.clientWidth / 390})`; });
   addEventListener("resize", fit);
+  document.getElementById("rest").addEventListener("toggle", fit);
   fit();
 
   // "İçinde gezin": o kutuda otomatik kaydırma durur, parmakla gezilir
@@ -121,7 +140,7 @@
   // Seçim: WhatsApp'ta gönderilecek mesaj hazırlanır
   const done = document.getElementById("done");
   const toast = (t) => { done.textContent = t; done.classList.add("on"); setTimeout(() => done.classList.remove("on"), 2600); };
-  grid.addEventListener("click", (e) => {
+  document.querySelector("main").addEventListener("click", (e) => {
     const b = e.target.closest(".pick");
     if (!b) return;
     const text = `MUST tasarım seçimim: ${b.dataset.no} · ${b.dataset.name}\n${PAGE}#s${b.dataset.no}`;
